@@ -855,14 +855,17 @@ if (document.documentElement.classList.contains('intro')) {
 <script>
 (function(){
   var b=document.querySelector('.sticky-cta'); if(!b) return;
-  var t=['#start','#contact'].map(function(q){return document.querySelector(q)}).filter(Boolean);
-  if(!('IntersectionObserver' in window)||!t.length) return;
+  var t=['header.hero','#start','#contact'].map(function(q){return document.querySelector(q)}).filter(Boolean);
+  function show(hideIt){ b.style.opacity = hideIt ? '0' : '1'; b.style.pointerEvents = hideIt ? 'none' : 'auto'; }
+  if(!('IntersectionObserver' in window)||!t.length){ show(false); return; }
+  var seen=new Map();
   var io=new IntersectionObserver(function(es){
-    var hit=es.some(function(e){return e.isIntersecting});
-    b.style.opacity = hit ? '0' : '1';
-    b.style.pointerEvents = hit ? 'none' : 'auto';
-  },{threshold:0.18});
+    es.forEach(function(e){ seen.set(e.target, e.isIntersecting); });
+    var hit=false; seen.forEach(function(v){ if(v) hit=true; });
+    show(hit);
+  },{threshold:0});
   t.forEach(function(el){io.observe(el)});
+  show(true);
 })();
 </script>
 </body>
