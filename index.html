@@ -325,6 +325,41 @@ footer img{height:34px;width:auto}
   .splash,.curtain{display:none!important}
   .ring{animation:none}
 }
+
+/* ---- preview changes ---- */
+.stat span em{display:block;font-style:normal;color:var(--ink);font-weight:600;line-height:1.35;margin-bottom:6px}
+.stat span .who{display:block;color:var(--ink-3);font-size:13px;letter-spacing:.01em;margin-top:0}
+.stat span{max-width:30ch}
+.stats-grid{grid-template-columns:repeat(3,1fr)}
+.stat{padding:28px 24px;border-top:0;border-right:1px solid var(--line)}
+.stat:nth-child(2){border-right:1px solid var(--line)}
+.stat:nth-child(3){padding-left:24px;border-top:0;border-right:0}
+.stat:nth-child(3n){border-right:0}
+.stat:nth-child(n+4){border-top:1px solid var(--line)}
+@media(max-width:640px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:26px 18px 26px 0}
+  .stat:nth-child(2n){border-right:0;padding-left:18px}
+  .stat:nth-child(2n+1){border-right:1px solid var(--line);padding-left:0}
+  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+.cta-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(70% 130% at 15% 50%,rgba(202,1,255,.20),transparent 72%)}
+.cta-band-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;padding-block:clamp(26px,4vw,44px)}
+.cta-band p{max-width:54ch;color:var(--ink-2);font-size:17px}
+.cta-band p span{color:var(--ink);font-weight:700;font-family:'Cairo',var(--display)}
+.cta-band .btn-lg{padding:17px 32px;font-size:16px;white-space:nowrap}
+.cta-band .btn-lg span,.sticky-cta span{font-family:'Cairo',var(--display);font-weight:700}
+.sticky-cta{transition:opacity .25s,transform .25s;position:fixed;right:clamp(14px,2vw,28px);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:95;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;background:var(--mag);color:#fff;text-decoration:none;font-size:16px;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .25s,background .25s}
+.sticky-cta:hover{transform:translateY(-2px);background:var(--mag-2);color:#12001a}
+.sticky-cta .dot{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.9;flex:0 0 auto}
+@media(max-width:640px){
+  .sticky-cta{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));justify-content:center;padding:15px 18px}
+  body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  html{scroll-padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  .cta-band-inner{gap:14px}
+  .cta-band .btn-lg{width:100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -363,11 +398,20 @@ footer img{height:34px;width:auto}
 <section class="stats" id="numbers">
   <div class="wrap">
     <div class="stats-grid">
+      <div class="stat"><b data-count="7" data-suf="M">0</b><span><em>EGP revenue in 3 months</em><span class="who">Zonixtec &middot; Tech, Industrial &amp; Auto</span></span></div>
+      <div class="stat"><b data-count="115" data-suf="x">0</b><span><em>return on ad spend, Ramadan campaign</em><span class="who">El Kazaz &middot; Restaurants &amp; Food</span></span></div>
+      <div class="stat"><b data-count="3" data-suf="M">0</b><span><em>EGP built in 7 months, from scratch</em><span class="who">OVEO &middot; Clinics &amp; Healthcare</span></span></div>
+      <div class="stat"><b data-count="2" data-suf="M">0</b><span><em>EGP in 6 months at 4x ROAS</em><span class="who">Pellercy &middot; Retail &amp; E-commerce</span></span></div>
       <div class="stat"><b data-count="35" data-suf="+">0</b><span>brands across Egypt, UAE and Kuwait</span></div>
       <div class="stat"><b data-count="19">0</b><span>case studies with results across 5 industries</span></div>
-      <div class="stat"><b data-count="7" data-suf="M">0</b><span>EGP revenue in 3 months for one client</span></div>
-      <div class="stat"><b data-count="115" data-suf="x">0</b><span>best return on ad spend, El Kazaz Ramadan</span></div>
     </div>
+  </div>
+</section>
+
+<section class="cta-band" id="start">
+  <div class="wrap cta-band-inner">
+    <p>Send <span dir="rtl" lang="ar">&laquo;تحويل&raquo;</span> with your page link and we&rsquo;ll send back a short, free audit of your page.</p>
+    <a class="btn solid btn-lg" href="https://wa.me/201043710854" target="_blank" rel="noopener"><span dir="rtl" lang="ar">ابعت "تحويل"</span></a>
   </div>
 </section>
 
@@ -805,6 +849,21 @@ if (document.documentElement.classList.contains('intro')) {
   const tm = setTimeout(endSplash, 3900);
   splash.addEventListener('click', () => { clearTimeout(tm); endSplash(); });
 } else { splash.remove(); const c = $('.curtain'); if (c) c.remove(); }
+</script>
+
+<a class="sticky-cta" href="https://wa.me/201043710854" target="_blank" rel="noopener"><span class="dot" aria-hidden="true"></span><span dir="rtl" lang="ar">ابعت "تحويل"</span></a>
+<script>
+(function(){
+  var b=document.querySelector('.sticky-cta'); if(!b) return;
+  var t=['#start','#contact'].map(function(q){return document.querySelector(q)}).filter(Boolean);
+  if(!('IntersectionObserver' in window)||!t.length) return;
+  var io=new IntersectionObserver(function(es){
+    var hit=es.some(function(e){return e.isIntersecting});
+    b.style.opacity = hit ? '0' : '1';
+    b.style.pointerEvents = hit ? 'none' : 'auto';
+  },{threshold:0.18});
+  t.forEach(function(el){io.observe(el)});
+})();
 </script>
 </body>
 </html>
